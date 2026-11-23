@@ -1,10 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import sourceText from '../content/syvatutkimus-prompt-v0.6.md?raw';
+import sourceText from '../content/syvatutkimus-prompt-v0.7.md?raw';
 
-const version = 'v0.6';
-const updated = '9.9.2026';
-const guideText = sourceText.replace(/^SYVÄTUTKIMUSPROMPTI v0\.6/, 'SYVÄTUTKIMUSOHJE v0.6');
+const version = 'v0.7';
+const updated = '23.11.2026';
 ---
 
 <PageLayout
@@ -28,42 +27,59 @@ const guideText = sourceText.replace(/^SYVÄTUTKIMUSPROMPTI v0\.6/, 'SYVÄTUTKIM
 
 			<section aria-labelledby="aloita">
 				<h2 id="aloita">Aloita tästä</h2>
-				<p>Täytä nämä kolme kohtaa. Ohje päivittyy niiden perusteella automaattisesti.
-				   
-                   Täytä sivun alussa ensimmäiseen kenttään tutkimuksen kohde, esimerkiksi “katolinen kirkko”, 
-                   ja toiseen kysymys tai väite, jota haluat tutkia. 
-                   
-                   Kolmannesta kentästä voit halutessasi vaihtaa vastauksessa halutun kielen. </p>
+				<p>
+					Kirjoita tutkimuksen kohde ja yksi mahdollisimman selkeä väite. Voit halutessasi
+					lisätä väitteen lähteen tai asiayhteyden ja vaihtaa vastauksen kielen.
+					Ohje päivittyy kenttien perusteella automaattisesti.
+				</p>
+
+				<details>
+					<summary>Esimerkki kenttien täyttämisestä</summary>
+					<div class="details-body">
+						<p>Tämä on kuvitteellinen tutkimustilanne. Esimerkkiväitettä ei esitetä vahvistettuna tietona.</p>
+						<ul>
+							<li><strong>Tutkittava kohde:</strong> Nikean kirkolliskokous (325).</li>
+							<li><strong>Tutkittava väite:</strong> Nikean kirkolliskokous vuonna 325 päätti Uuden testamentin kirjakokoelmasta.</li>
+							<li><strong>Väitteen lähde tai asiayhteys:</strong> Kuulin väitteen keskustelussa. Tarkka lähde ei ole tiedossa.</li>
+							<li><strong>Tutkimuksen kieli:</strong> suomi.</li>
+						</ul>
+					</div>
+				</details>
 
 				<div class="settings">
 					<label class="field" for="research-subject">
 						<span class="field-label">TUTKITTAVA KOHDE</span>
-						<span class="field-help">Mitä yhteisöä, tapahtumaa, henkilöä tai muuta kohdetta väite koskee.</span>
-						<input id="research-subject" type="text" autocomplete="off" />
+						<span id="research-subject-help" class="field-help">Mitä yhteisöä, tapahtumaa, henkilöä tai muuta kohdetta väite koskee.</span>
+						<input id="research-subject" type="text" autocomplete="off" aria-describedby="research-subject-help" />
 					</label>
 
 					<label class="field" for="research-claim">
 						<span class="field-label">TUTKITTAVA VÄITE</span>
-						<span class="field-help">Yksi mahdollisimman selkeä väite.</span>
-						<textarea id="research-claim" rows="3"></textarea>
+						<span id="research-claim-help" class="field-help">Kirjoita väite siinä muodossa, jossa haluat sen tutkittavan. Säilytä esimerkiksi sanat “kaikki”, “joskus” ja “yleensä”.</span>
+						<textarea id="research-claim" rows="3" aria-describedby="research-claim-help"></textarea>
+					</label>
+
+					<label class="field" for="research-context">
+						<span class="field-label">VÄITTEEN LÄHDE TAI ASIAYHTEYS (VAPAAEHTOINEN)</span>
+						<span id="research-context-help" class="field-help">Voit lisätä linkin, lainauksen tai kuvauksen siitä, missä väite esitettiin. Tämän kentän voi jättää tyhjäksi.</span>
+						<textarea id="research-context" rows="3" aria-describedby="research-context-help"></textarea>
 					</label>
 
 					<label class="field" for="research-language">
 						<span class="field-label">TUTKIMUKSEN KIELI</span>
-						<span class="field-help">Millä kielellä haluat tutkimusvastauksen. Lähteiden ei tarvitse olla samalla kielellä.</span>
-						<input id="research-language" type="text" value="suomi" autocomplete="off" />
+						<span id="research-language-help" class="field-help">Millä kielellä haluat tutkimusvastauksen. Lähteiden ei tarvitse olla samalla kielellä.</span>
+						<input id="research-language" type="text" value="suomi" autocomplete="off" aria-describedby="research-language-help" />
 					</label>
 				</div>
 
-				<p class="form-note">Kun kaikki kolme kohtaa ovat täynnä:
-
-                   Paina “Kopioi”. Koko valmis ohje siirtyy silloin laitteen väliaikaiseen muistiin. 
-                   
-                   Avaa seuraavaksi tekoälyn viestikenttä ja liitä teksti siihen. 
-                   Tietokoneella se onnistuu painamalla Ctrl+V tai hiiren oikealla painikkeella ja valitsemalla “Liitä”. 
-                   Puhelimessa viestikenttää painetaan yleensä hetki ja valitaan “Liitä”.
-
-                   Kun koko teksti näkyy viestikentässä, lähetä se Enterillä tai lähetyspainikkeesta. </p>
+				<p class="form-note">
+					Kun kohde, väite ja kieli on täytetty, paina alempana olevaa “Kopioi ohje” -painiketta.
+					Koko valmis ohje siirtyy laitteen leikepöydälle. Avaa tekoälyn viestikenttä ja liitä
+					teksti siihen. Tietokoneella se onnistuu painamalla Ctrl+V tai hiiren oikealla
+					painikkeella ja valitsemalla “Liitä”. Puhelimessa viestikenttää painetaan yleensä
+					hetki ja valitaan “Liitä”. Kun koko teksti näkyy viestikentässä, lähetä se Enterillä
+					tai lähetyspainikkeesta.
+				</p>
 			</section>
 
 			<section aria-labelledby="ennen">
@@ -72,6 +88,8 @@ const guideText = sourceText.replace(/^SYVÄTUTKIMUSPROMPTI v0\.6/, 'SYVÄTUTKIM
 				<p>
 					Varsinainen lähdetutkimus edellyttää lähdepääsyä. Ilman sitä tekoäly voi rajata väitettä
 					ja tehdä tutkimussuunnitelman, mutta sen ei pidä esittää tehneensä lähdetutkimusta.
+					Jos vain osa lähteistä avautuu, vastauksessa pitää kertoa, mitä niiden perusteella
+					voidaan arvioida ja mikä jäi tarkistamatta.
 				</p>
 
 				<div class="capability">
@@ -104,15 +122,17 @@ const guideText = sourceText.replace(/^SYVÄTUTKIMUSPROMPTI v0\.6/, 'SYVÄTUTKIM
 					<button id="copy-guide" type="button" disabled>Kopioi ohje</button>
 				</div>
 				<p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-				<pre id="guide-text" tabindex="0">{guideText}</pre>
+				<pre id="guide-text" tabindex="0">{sourceText}</pre>
 			</section>
 
 			<section id="tarkista" aria-labelledby="tarkista-heading">
 				<h2 id="tarkista-heading">Tarkista tutkimus</h2>
 				<p>Pitkä ja vakuuttavan näköinen vastaus ei vielä tarkoita, että tutkimus olisi kunnossa. Tarkista ainakin:</p>
 				<ul>
+					<li>arvioidaanko vastauksessa juuri antamaasi väitettä</li>
 					<li>avautuvatko tärkeimmät lähteet</li>
 					<li>löytyykö niistä todella se tieto, jonka tekoäly sanoo löytyvän</li>
+					<li>ovatko lähteet toisistaan riippumattomia vai toistavatko ne samaa alkuperäistä tietoa</li>
 					<li>näkyykö vastauksessa selvästi, mitä ei pystytty tarkistamaan</li>
 					<li>onko vastakkaista näyttöä käsitelty</li>
 					<li>vastaavatko johtopäätökset sitä, mitä lähteistä todella käy ilmi</li>
@@ -169,6 +189,7 @@ const guideText = sourceText.replace(/^SYVÄTUTKIMUSPROMPTI v0\.6/, 'SYVÄTUTKIM
 			const status = document.querySelector('#copy-status');
 			const subject = document.querySelector('#research-subject');
 			const claim = document.querySelector('#research-claim');
+			const context = document.querySelector('#research-context');
 			const language = document.querySelector('#research-language');
 
 			if (
@@ -177,27 +198,24 @@ const guideText = sourceText.replace(/^SYVÄTUTKIMUSPROMPTI v0\.6/, 'SYVÄTUTKIM
 				status instanceof HTMLElement &&
 				subject instanceof HTMLInputElement &&
 				claim instanceof HTMLTextAreaElement &&
+				context instanceof HTMLTextAreaElement &&
 				language instanceof HTMLInputElement
 			) {
 				const template = guide.textContent ?? '';
 
 				const buildGuide = () => {
-					let text = template;
-					const subjectValue = subject.value.trim();
-					const claimValue = claim.value.trim();
-					const languageValue = language.value.trim();
+					const values: Record<string, string> = {
+						'TUTKITTAVA KOHDE': subject.value.trim(),
+						'TUTKITTAVA VÄITE': claim.value.trim(),
+						'VÄITTEEN LÄHDE TAI ASIAYHTEYS': context.value.trim() || 'Ei annettu',
+						'TUTKIMUKSEN KIELI': language.value.trim(),
+					};
 
-					if (subjectValue) {
-						text = text.replace(/^TUTKITTAVA KOHDE = .*$/m, `TUTKITTAVA KOHDE = ${subjectValue}`);
-					}
-					if (claimValue) {
-						text = text.replace(/^TUTKITTAVA VÄITE = .*$/m, `TUTKITTAVA VÄITE = ${claimValue}`);
-					}
-					if (languageValue) {
-						text = text.replace(/^TUTKIMUKSEN KIELI = .*$/m, `TUTKIMUKSEN KIELI = ${languageValue}`);
-					}
-
-					return text;
+					// Replace the original template once so user text stays literal and is never reprocessed.
+					return template.replace(
+						/^(TUTKITTAVA KOHDE|TUTKITTAVA VÄITE|VÄITTEEN LÄHDE TAI ASIAYHTEYS|TUTKIMUKSEN KIELI) = .*$/gm,
+						(line, key: string) => values[key] ? `${key} = ${values[key]}` : line,
+					);
 				};
 
 				const updateGuide = () => {
@@ -208,6 +226,7 @@ const guideText = sourceText.replace(/^SYVÄTUTKIMUSPROMPTI v0\.6/, 'SYVÄTUTKIM
 
 				subject.addEventListener('input', updateGuide);
 				claim.addEventListener('input', updateGuide);
+				context.addEventListener('input', updateGuide);
 				language.addEventListener('input', updateGuide);
 				updateGuide();
 

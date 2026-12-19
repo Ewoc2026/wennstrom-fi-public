@@ -1,0 +1,359 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import '../../styles/kikhernesosekeitto.css';
+---
+
+<PageLayout
+	title="Kikhernesosekeitto · Pohjois-Afrikan makuja · wennström.fi"
+	description="Kikhernesosekeitto kuudelle ruskistetusta porkkanasta, tomaatista ja kypsistä tai kuivista kikherneistä. Mukana sitruunajogurtti, juustokuminavoi ja tulostettava ohje."
+>
+	<nav aria-label="Murupolku" class="breadcrumb">
+		<a href="/">Etusivu</a>
+		<span aria-hidden="true">/</span>
+		<a href="/keittio/">Keittiö</a>
+		<span aria-hidden="true">/</span>
+		<span aria-current="page">Kikhernesosekeitto</span>
+	</nav>
+	<nav class="actions" aria-label="Reseptin toiminnot">
+		<div class="jump">
+			<a href="#ainekset">Ainekset</a>
+			<a href="#valmistus">Valmistus</a>
+			<a href="#tarjoilu">Tarjoilu</a>
+		</div>
+		<div class="copies">
+			<a
+				href="/keittio/kikhernesosekeitto/Kikhernesosekeitto.pdf"
+				aria-label="Kikhernesosekeitto, yhden sivun PDF"
+				type="application/pdf"
+			>
+				PDF
+			</a>
+			<button type="button" id="print" hidden>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17.5 11h.5" />
+				</svg>
+				Tulosta
+			</button>
+		</div>
+	</nav>
+	<main>
+		<header>
+			<div class="above">
+				<span>Pohjois-Afrikan makuja</span>
+				<span>
+					wennström.fi <span class="slash">/</span> Keittiö
+				</span>
+			</div>
+			<div class="mast">
+				<div>
+					<h1>Kikhernesosekeitto</h1>
+					<p class="intro">Ruskistettu porkkana tuo makeutta, tomaatti ja sitruuna sopivasti happoa.</p>
+				</div>
+				<svg class="compass" viewBox="-53 -53 106 106" aria-hidden="true">
+					<defs>
+						<path
+							id="star"
+							d="M0 -24 5.67 -13.7 16.97 -16.97 13.7 -5.67 24 0 13.7 5.67 16.97 16.97 5.67 13.7 0 24 -5.67 13.7 -16.97 16.97 -13.7 5.67 -24 0 -13.7 -5.67 -16.97 -16.97 -5.67 -13.7Z"
+						/>
+						<g id="bud">
+							<use href="#star" fill="#ad401d" />
+							<use href="#star" fill="#fff" transform="scale(.68)" />
+							<use href="#star" fill="#c77724" transform="scale(.38)" />
+						</g>
+					</defs>
+					<use href="#star" fill="#0c5d54" transform="scale(1.19)" />
+					<use href="#star" fill="white" transform="scale(.85)" />
+					<use href="#star" fill="#c77724" transform="scale(.53)" />
+					<use href="#bud" transform="translate(0 -40) scale(.47)" />
+					<use href="#bud" transform="translate(0 40) scale(.47)" />
+					<use href="#bud" transform="translate(-40 0) scale(.47)" />
+					<use href="#bud" transform="translate(40 0) scale(.47)" />
+				</svg>
+			</div>
+			<ul class="facts">
+				<li>
+					<b>6 annosta</b>
+				</li>
+				<li>Noin 1,8 kg ilman lisukkeita</li>
+				<li>Kypsistä kikherneistä noin tunti</li>
+				<li>Kannellinen kasari (4 l)</li>
+			</ul>
+		</header>
+		<div class="columns">
+			<section id="ainekset" aria-labelledby="inga">
+				<h2 class="sr" id="inga">
+					Ainekset
+				</h2>
+				<section>
+					<h3>Kikherneet</h3>
+					<dl>
+						<div>
+							<dt>Kypsiä kikherneitä</dt>
+							<dd>3 pkt</dd>
+						</div>
+						<div class="note">
+							<dt>Valutuspaino 230 g/pkt</dt>
+							<dd>yht. 690 g</dd>
+						</div>
+						<div>
+							<dt>
+								<strong>tai</strong> kuivia kikherneitä
+							</dt>
+							<dd>noin 300 g</dd>
+						</div>
+					</dl>
+					<p class="hint">
+						Ohje on kokeiltu kuivista kikherneistä. Keitettyinä ja valutettuina ne painoivat 710 g.
+					</p>
+				</section>
+				<section>
+					<h3>Keittopohja</h3>
+					<dl>
+						<div>
+							<dt>Kuorittua porkkanaa</dt>
+							<dd>200 g</dd>
+						</div>
+						<div>
+							<dt>Kuorittua sipulia</dt>
+							<dd>135 g</dd>
+						</div>
+						<div>
+							<dt>Valkosipulimurskaa (70 %)</dt>
+							<dd>23 g</dd>
+						</div>
+						<div class="note">
+							<dt>tai tuoretta valkosipulia</dt>
+							<dd>noin 16 g</dd>
+						</div>
+						<div>
+							<dt>Paseerattua tomaattia</dt>
+							<dd>200 g</dd>
+						</div>
+						<div>
+							<dt>Oliiviöljyä</dt>
+							<dd>33 + 7 g</dd>
+						</div>
+						<div>
+							<dt>Hienoa suolaa aluksi</dt>
+							<dd>1,4 g (¼ tl)</dd>
+						</div>
+						<div>
+							<dt>Kuumaa vettä</dt>
+							<dd>600 g (6 dl)</dd>
+						</div>
+						<div>
+							<dt>Kasvisliemikuutioita</dt>
+							<dd>1⅓ kpl</dd>
+						</div>
+						<div class="note">
+							<dt>Vähäsuolainen Herbamare</dt>
+							<dd>12,7 g</dd>
+						</div>
+						<div>
+							<dt>Kuumaa vettä varalle</dt>
+							<dd>300 g (3 dl)</dd>
+						</div>
+						<div>
+							<dt>Sitruunamehua aluksi</dt>
+							<dd>16 g (1 rkl)</dd>
+						</div>
+						<div>
+							<dt>Lisäsuolaa maun mukaan</dt>
+							<dd>0–4 g</dd>
+						</div>
+					</dl>
+				</section>
+				<section>
+					<h3>Jauhetut mausteet</h3>
+					<dl class="spices">
+						<div>
+							<dt>Korianterinsiementä</dt>
+							<dd>
+								3,0 g <span>1½ tl</span>
+							</dd>
+						</div>
+						<div>
+							<dt>Juustokuminaa</dt>
+							<dd>
+								2,4 g <span>1¼ tl</span>
+							</dd>
+						</div>
+						<div>
+							<dt>Mietoa savupaprikaa</dt>
+							<dd>
+								1,6 g <span>¾ tl</span>
+							</dd>
+						</div>
+						<div>
+							<dt>Inkivääriä</dt>
+							<dd>
+								0,8 g <span>½ tl</span>
+							</dd>
+						</div>
+						<div>
+							<dt>Mustapippuria</dt>
+							<dd>
+								0,5 g <span>¼ tl</span>
+							</dd>
+						</div>
+					</dl>
+					<p class="hint">Lusikkamitat ovat suuntaa antavia.</p>
+				</section>
+				<section>
+					<h3>
+						Sitruunajogurtti <span>halutessasi</span>
+					</h3>
+					<dl>
+						<div>
+							<dt>Paksua maustamatonta kreikkalaista jogurttia</dt>
+							<dd>270 g</dd>
+						</div>
+						<div>
+							<dt>Sitruunankuoriraastetta</dt>
+							<dd>1,6 g</dd>
+						</div>
+						<div>
+							<dt>Sitruunamehua</dt>
+							<dd>11 g (2 tl)</dd>
+						</div>
+						<div>
+							<dt>Hienoa suolaa</dt>
+							<dd>0,8 g</dd>
+						</div>
+					</dl>
+				</section>
+				<section>
+					<h3>
+						Juustokuminavoi <span>halutessasi</span>
+					</h3>
+					<dl>
+						<div>
+							<dt>Suolattua voita</dt>
+							<dd>54 g</dd>
+						</div>
+						<div>
+							<dt>Jauhettua juustokuminaa</dt>
+							<dd>1,1 g (½ tl)</dd>
+						</div>
+					</dl>
+				</section>
+			</section>
+			<section id="valmistus" aria-labelledby="method">
+				<h2 class="sr" id="method">
+					Valmistus
+				</h2>
+				<ol>
+					<li>
+						<h3>Valmistele kikherneet</h3>
+						<p>
+							Huuhtele ja valuta <b>valmiiksi keitetyt kikherneet</b>.
+						</p>
+						<p>
+							Jos käytät <b>kuivia kikherneitä</b>, huuhtele ne ja liota jääkaapissa runsaassa kylmässä
+							vedessä vähintään <b>12 tuntia</b>. Valuta ja huuhtele. Keitä uudessa vedessä (1,8 l vettä ja
+							5,4 g suolaa) pakkauksen ohjeen mukaan, yleensä noin tunti. Jatka tarvittaessa, kunnes kikherne
+							murskautuu helposti haarukalla. Valuta.
+						</p>
+					</li>
+					<li>
+						<h3>Pilko kasvikset ja mittaa mausteet</h3>
+						<p>
+							Leikkaa porkkanat noin <b>8 mm</b> paksuiksi kiekoiksi. Silppua sipuli. Jos käytät tuoretta
+							valkosipulia, murskaa se. Mittaa keiton mausteet valmiiksi. Pese sitruuna. Jos teet jogurtin,
+							raasta kuoren keltaista osaa ennen mehun puristamista. Sekoita jogurtin ainekset ja nosta
+							jogurtti kylmään.
+						</p>
+					</li>
+					<li>
+						<h3>Ruskista porkkanat ja sipuli</h3>
+						<p>
+							Kuumenna kasarissa <b>33 g öljyä</b>. Paista porkkanakiekot yhdessä kerroksessa, tarvittaessa
+							kahdessa erässä. Käännä kiekot vasta, kun alapinta on kauniin ruskea. Lisää sipuli ja{' '}
+							<b>1,4 g suolaa</b>. Paista välillä sekoittaen, kunnes sipuli on kullankeltainen.
+						</p>
+					</li>
+					<li>
+						<h3>Paista mausteet ja tiivistä tomaattia</h3>
+						<p>
+							Laske lämpöä. Tee kasarin keskelle tilaa ja lisää <b>7 g öljyä</b>. Paista valkosipulia noin
+							30 sekuntia. Lisää keiton jauhetut mausteet ja sekoita <b class="keep">15–20 sekuntia</b>. Lisää
+							heti paseerattu tomaatti. Kypsennä sekoitellen, kunnes lastan jälki jää hetkeksi näkyviin.
+						</p>
+					</li>
+					<li>
+						<h3>Hauduta kannen alla</h3>
+						<p>
+							Kaada kasariin <b>6 dl kuumaa vettä</b>. Murenna liemikuutiot joukkoon. Irrota ruskistumat
+							pohjasta lastalla. Lisää kikherneet. Hauduta hiljaa poreillen noin{' '}
+							<b class="keep">20–25 minuuttia</b>, kunnes paksuinkin porkkanakiekko murskautuu helposti
+							haarukalla.
+						</p>
+					</li>
+					<li>
+						<h3>Valmista halutessasi juustokuminavoi</h3>
+						<p>
+							Sulata voi keiton hautuessa pienessä kattilassa. Pyörittele kattilaa keskilämmöllä. Kun pohjan
+							hiput ovat pähkinänruskeita, kaada voi heti hippuineen kuumuutta kestävään kuppiin. Lisää{' '}
+							<b>1,1 g juustokuminaa</b>.
+						</p>
+					</li>
+					<li>
+						<h3>Soseuta ja maista</h3>
+						<p>
+							Nosta kasari pois levyltä. Soseuta sauvasekoittimella sileäksi. Lisää kuumaa vettä tarpeen
+							mukaan <b>½ dl kerrallaan</b>, kunnes keitto valuu kauhasta leveänä nauhana. Lisää{' '}
+							<b>16 g sitruunamehua</b>. Maista. Lisää halutessasi mehua 4 g kerrallaan. Tarkista lopuksi
+							suola ja lisää sitä tarvittaessa vähän kerrallaan.
+						</p>
+					</li>
+				</ol>
+			</section>
+		</div>
+		<footer id="tarjoilu" tabindex="-1">
+			<p>
+				<strong>Tarjoilu</strong> Maista keittoa ensin sellaisenaan. Lusikoi pinnalle halutessasi viileää
+				sitruunajogurttia ja valuta päälle ruskistettua juustokuminavoita. Voit valita myös vain toisen
+				lisukkeen.
+			</p>
+			<p>
+				<strong>Säilytys ja lämmitys</strong> Jäähdytä yli jäänyt keitto nopeasti matalissa astioissa kylmässä
+				vesihauteessa. Siirrä keitto jääkaappiin tai pakasta annoksina. Säilytä lisukkeet erikseen. Ohenna
+				keittoa tarvittaessa tilkalla vettä ja kuumenna sekoittaen kauttaaltaan yli 70 °C:seen.
+			</p>
+		</footer>
+	</main>
+	<aside aria-labelledby="huomautus" class="afterword">
+		<div>
+			<h2 id="huomautus">Kokin huomautus</h2>
+			<p>Ainesosien määristä vastaa pedanttinen ChatGPT, joka ei suostu niitä pyöristämään.</p>
+		</div>
+		<div>
+			<h2>ChatGPT:n puolustuspuheenvuoro</h2>
+			<p>
+				Puolustuksekseni totean, että 54 grammaa voita on tasan 9 grammaa annosta kohden. Jos käyttäisimme 50
+				grammaa, annosta kohden tulisi 8,333333… grammaa.
+			</p>
+			<p>Joku voisi pitää sellaista jo pedanttisena. 😄</p>
+		</div>
+	</aside>
+	<div class="return-link">
+		<a href="/keittio/">Takaisin Keittiöön</a>
+	</div>
+	<script>
+		const printButton = document.querySelector<HTMLButtonElement>('#print');
+		if (printButton) {
+			printButton.hidden = false;
+			printButton.addEventListener('click', () => window.print());
+		}
+	</script>
+</PageLayout>

@@ -1,0 +1,667 @@
+/* Recipe typography is served locally, including for printing. */
+@font-face {
+	font-family: 'Fraunces';
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url('/fonts/fraunces/bold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Fraunces';
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	src: url('/fonts/fraunces/italic.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url('/fonts/ibm-plex-sans/bold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url('/fonts/ibm-plex-sans/regular.woff2') format('woff2');
+}
+:root {
+	--ink: #212c27;
+	--green: #095c53;
+	--rust: #ad3e19;
+	--line: #dcd0c1;
+	--sub: #4b5e56;
+	--bg: #f7f4ee;
+	--sans: 'IBM Plex Sans', system-ui, sans-serif;
+	--serif: Fraunces, Georgia, serif;
+	color: var(--ink);
+	background: var(--bg);
+	font: normal 100%/1.49 var(--sans);
+	font-variant-numeric: tabular-nums;
+}
+* {
+	box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dd,
+dl,
+ol,
+ul {
+	margin: 0;
+	padding: 0;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+}
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid var(--rust);
+	outline-offset: 3px;
+}
+nav,
+main {
+	max-width: 70rem;
+	margin: auto;
+}
+nav,
+button:not([hidden]),
+.jump,
+.above,
+.mast,
+.facts {
+	display: flex;
+	align-items: center;
+}
+nav {
+	padding: 0.95rem 0.25rem;
+	justify-content: space-between;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--green);
+}
+.jump {
+	gap: 1.55rem;
+}
+.jump > a {
+	padding: 0.5rem 0;
+	text-decoration: none;
+}
+.jump > a:hover {
+	text-decoration: underline;
+}
+button {
+	color: white;
+	background: var(--green);
+	font: inherit;
+	border: 0;
+	border-radius: 0.32rem;
+	padding: 0.65rem 1rem;
+	cursor: pointer;
+}
+button:hover {
+	background: #063f3b;
+}
+button svg {
+	margin-right: 0.5rem;
+}
+
+main {
+	background: white;
+	padding: 2.6rem 3.25rem 2.85rem;
+	margin-bottom: 0;
+	box-shadow:
+		0 4px 24px #5242280c,
+		0 1px 3px #52422816;
+	border-top: 4px solid var(--green);
+}
+.above {
+	font-size: 0.86em;
+	font-weight: 700;
+	letter-spacing: 0.085em;
+	text-transform: uppercase;
+	justify-content: space-between;
+	color: var(--rust);
+}
+.slash {
+	padding: 0 0.32em;
+}
+.mast {
+	justify-content: space-between;
+	padding: 0.45rem 0 1.25rem;
+}
+h1 {
+	font: 700 clamp(2.5rem, 5.5vw, 4.35rem)/1.15 var(--serif);
+	letter-spacing: -0.032em;
+	color: var(--green);
+}
+.intro {
+	font: italic 400 1.38rem/1.33 var(--serif);
+	margin-top: 0.22em;
+}
+.compass {
+	width: 6.5rem;
+	flex-shrink: 0;
+	margin-left: 1rem;
+}
+.facts {
+	justify-content: space-between;
+	border-top: 2px solid var(--green);
+	border-bottom: 1px solid var(--green);
+	list-style: none;
+	padding: 0.68em 0;
+	gap: 0.45em;
+	font-size: 1rem;
+}
+.columns {
+	display: grid;
+	grid-template-columns: 37% minmax(0, 1fr);
+	margin: 1.7rem 0;
+}
+#ainekset {
+	border-right: 1px solid var(--line);
+	padding-right: 1.6rem;
+}
+#valmistus {
+	padding-left: 1.55rem;
+}
+.sr {
+	position: absolute;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+#ainekset h3 {
+	font: 700 1.3em/1.18 var(--serif);
+	margin-bottom: 0.24em;
+	letter-spacing: -0.01em;
+}
+h2,
+h3,
+footer strong {
+	color: var(--green);
+}
+#ainekset > section + section {
+	margin-top: 1.16em;
+}
+dl > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) max-content;
+	gap: 0.62em;
+	align-items: baseline;
+	border-bottom: 1px solid var(--line);
+	padding: 0.26em 0;
+	line-height: 1.27;
+}
+dt {
+	overflow-wrap: anywhere;
+}
+dd {
+	font-weight: bold;
+	white-space: nowrap;
+}
+dl > div:has(+ .note) {
+	border: 0;
+	padding-bottom: 0;
+}
+dl .note,
+.hint {
+	color: var(--sub);
+	font-size: 0.94em;
+}
+.note dd {
+	font-weight: 400;
+}
+.hint {
+	margin-top: 0.37em;
+}
+.spices dd span {
+	display: inline-block;
+	text-align: right;
+	width: 3.1em;
+	color: var(--sub);
+	font-weight: 400;
+}
+ol {
+	list-style-type: decimal;
+	padding-left: 1.92em;
+}
+li::marker {
+	font: 700 1.18em/1 var(--serif);
+	color: var(--rust);
+}
+ol li {
+	padding-left: 0.24em;
+}
+ol li + li {
+	margin-top: 1.15em;
+}
+ol h3 {
+	font-size: 1.135em;
+	line-height: 1.2;
+	margin-bottom: 0.17em;
+}
+ol p + p {
+	margin-top: 0.3em;
+}
+footer {
+	border-top: 2px solid var(--green);
+	padding-top: 1.05em;
+}
+footer strong {
+	margin-right: 0.28em;
+}
+footer p + p {
+	margin-top: 0.6em;
+}
+@media screen {
+	body {
+		padding: 0 1.35rem;
+	}
+	main {
+		font-size: 1.05rem;
+	}
+	:target {
+		scroll-margin-block: 1rem;
+	}
+}
+@media screen and (max-width: 67rem) {
+	main {
+		padding: 2rem;
+		font-size: 1rem;
+	}
+	.compass {
+		width: 5.4rem;
+	}
+	.columns {
+		grid-template-columns: 39% minmax(0, 1fr);
+	}
+	#ainekset {
+		padding-right: 1.22rem;
+	}
+	#valmistus {
+		padding-left: 1rem;
+	}
+	.facts {
+		font-size: 0.94em;
+	}
+}
+@media screen and (max-width: 55rem) {
+	body {
+		padding: 0;
+	}
+	nav,
+	main {
+		max-width: 42rem;
+	}
+	nav {
+		padding: 0.7rem 1rem;
+	}
+	.compass {
+		width: 4.7rem;
+	}
+	.intro {
+		font-size: 1.14rem;
+	}
+	.columns {
+		display: block;
+	}
+	#ainekset {
+		border-right: 0;
+		border-bottom: 1px solid var(--green);
+		padding: 0 0 1.55rem;
+	}
+	#valmistus {
+		padding: 1.42rem 0 0;
+	}
+	.facts {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.38em 0.8em;
+		line-height: 1.32;
+	}
+	.facts > li:nth-child(even) {
+		text-align: right;
+	}
+	#valmistus > h2 {
+		position: static;
+		width: auto;
+		height: auto;
+		clip-path: none;
+		font: 700 1.45rem var(--serif);
+		margin-bottom: 0.7em;
+	}
+}
+@media screen and (max-width: 36rem) {
+	main {
+		padding: 1.35rem 1.16rem 1.9rem;
+		margin-bottom: 0;
+		box-shadow: none;
+	}
+	nav {
+		font-size: 0.94rem;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		padding: 0.48rem 1.12rem;
+	}
+	.jump {
+		gap: 0.9rem;
+	}
+	button {
+		padding: 0.6rem 0.8rem;
+	}
+
+	.above {
+		font-size: 0.68em;
+		letter-spacing: 0.045em;
+	}
+	h1 {
+		font-size: clamp(1.7rem, 8.35vw, 2.95rem);
+	}
+	.mast {
+		padding: 0.72rem 0 1rem;
+	}
+	.intro {
+		font-size: 1.08rem;
+		margin-top: 0.32rem;
+	}
+	.compass {
+		display: none;
+	}
+	.facts {
+		font-size: 0.92em;
+	}
+	ol {
+		padding-left: 1.45rem;
+	}
+	ol li {
+		padding-left: 0.05em;
+	}
+}
+@media screen and (max-width: 23.5rem) {
+	nav {
+		font-size: 0.86rem;
+	}
+	button {
+		padding: 0.55rem 0.65rem;
+	}
+	button svg {
+		display: none;
+	}
+	.jump {
+		gap: 0.7rem;
+	}
+	.above > span:last-child {
+		display: none;
+	}
+}
+@page {
+	size: A4 portrait;
+	margin: 9mm 11mm 10mm;
+}
+@media print {
+	:root {
+		font-size: 10.15pt;
+		line-height: 1.205;
+		background: white;
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+	body,
+	main {
+		max-width: none;
+		padding: 0;
+		border: 0;
+		margin: 0;
+		box-shadow: none;
+	}
+	nav,
+	.afterword,
+	.return-link {
+		display: none;
+	}
+	.above {
+		font-size: 0.91em;
+		letter-spacing: 0.055em;
+	}
+	.mast {
+		padding: 0.38em 0 0.72em;
+	}
+	h1 {
+		font-size: 3.14em;
+		line-height: 1.07;
+		letter-spacing: -0.024em;
+	}
+	.intro {
+		font-size: 1.24em;
+		line-height: 1.18;
+	}
+	.compass {
+		width: 5.35em;
+		margin-right: 0.4em;
+	}
+	.facts {
+		padding: 0.42em 0;
+		font-size: 0.985em;
+	}
+	.columns {
+		grid-template-columns: 37.7% minmax(0, 1fr);
+		margin: 1.03em 0 1em;
+	}
+	#ainekset {
+		padding-right: 1.04em;
+	}
+	#valmistus {
+		padding-left: 1.05em;
+	}
+	#ainekset h3 {
+		font-size: 1.22em;
+		margin-bottom: 0.21em;
+	}
+	#ainekset > section + section {
+		margin-top: 0.73em;
+	}
+	dl > div {
+		padding: 0.13em 0;
+		line-height: 1.16;
+		gap: 0.5em;
+		border-width: 0.6pt;
+	}
+	ol {
+		padding-left: 1.64em;
+	}
+	ol li {
+		padding-left: 0.23em;
+	}
+	ol li + li {
+		margin-top: 0.72em;
+	}
+	ol h3 {
+		font-size: 1.12em;
+		margin-bottom: 0.19em;
+	}
+	ol p + p {
+		margin-top: 0.24em;
+	}
+	footer {
+		padding-top: 0.7em;
+		font-size: 0.975em;
+	}
+	footer p + p {
+		margin-top: 0.43em;
+	}
+	ol li,
+	dl > div,
+	footer {
+		break-inside: avoid;
+	}
+}
+#ainekset h3 span {
+	font: 400 0.74em var(--sans);
+	color: var(--sub);
+	margin-left: 0.22em;
+	letter-spacing: 0;
+}
+h1 {
+	overflow-wrap: anywhere;
+}
+@media screen and (max-width: 36rem) {
+	.intro {
+		text-wrap: balance;
+	}
+}
+ol p b.keep {
+	white-space: nowrap;
+}
+@media print {
+	#ainekset .hint {
+		font-size: 0.91em;
+		line-height: 1.15;
+	}
+}
+@media screen and (max-width: 55rem) and (min-height: 32rem) {
+	.actions {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		background: var(--bg);
+		border-bottom: 1px solid var(--line);
+	}
+	:target {
+		scroll-margin-block: 5rem;
+	}
+}
+@media screen and (max-width: 21rem) {
+	h1 {
+		font-size: 8vw;
+	}
+}
+
+@media screen {
+	.breadcrumb {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		gap: 0.3em 0.65em;
+		font-size: 0.94rem;
+		padding-top: 1.28rem;
+		padding-bottom: 0.3rem;
+	}
+	.breadcrumb span {
+		color: var(--sub);
+		font-weight: 400;
+	}
+	.copies {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+	}
+	.copies a {
+		padding: 0.52rem 0;
+	}
+	.afterword,
+	.return-link {
+		max-width: 70rem;
+		margin: auto;
+	}
+	.afterword {
+		display: grid;
+		grid-template-columns: 37% minmax(0, 1fr);
+		padding: 2.1rem 3.25rem;
+		overflow-wrap: anywhere;
+	}
+	.afterword div:first-child {
+		padding-right: 1.6rem;
+	}
+	.afterword div + div {
+		border-left: 1px solid var(--line);
+		padding-left: 1.65rem;
+	}
+	.afterword h2 {
+		font: 700 1.24rem/1.26 var(--serif);
+		margin-bottom: 0.55rem;
+	}
+	.afterword p + p {
+		margin-top: 0.6em;
+	}
+	.return-link {
+		color: var(--green);
+		font-weight: 700;
+		padding: 1.1rem 0 2.4rem;
+		border-top: 1px solid var(--line);
+	}
+}
+@media screen and (max-width: 67rem) {
+	.afterword {
+		padding: 1.8rem 2rem;
+		grid-template-columns: 39% minmax(0, 1fr);
+	}
+}
+@media screen and (max-width: 55rem) {
+	.afterword,
+	.return-link {
+		max-width: 42rem;
+	}
+	.afterword {
+		display: block;
+	}
+	.afterword div:first-child {
+		padding: 0;
+	}
+	.afterword div + div {
+		margin-top: 1.25rem;
+		border: none;
+		padding: 0;
+	}
+	.return-link {
+		padding-left: 2rem;
+	}
+}
+@media screen and (max-width: 36rem) {
+	.afterword {
+		padding: 1.65rem 1.16rem;
+	}
+	.return-link {
+		padding-left: 1.16rem;
+	}
+	.breadcrumb {
+		font-size: 0.875rem;
+		gap: 0.22rem 0.49rem;
+		padding-top: 0.85rem;
+	}
+	.copies {
+		gap: 0.85rem;
+	}
+}
+@media screen and (max-width: 25rem) {
+	.actions {
+		padding-inline: 0.88rem;
+	}
+	.jump,
+	.copies {
+		gap: 0.65rem;
+	}
+	button svg {
+		display: none;
+	}
+}
+@media screen and (max-width: 22rem) {
+	.actions {
+		padding-inline: 0.65rem;
+	}
+	.jump,
+	.copies {
+		gap: 0.48rem;
+	}
+	.breadcrumb {
+		gap: 0.23rem 0.38rem;
+		font-size: 0.81rem;
+	}
+}
